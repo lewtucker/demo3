@@ -18,6 +18,7 @@ Each build increment follows this workflow:
 2. **Task list** — maintain a visible task list so progress is trackable
 3. **Stage by stage** — complete and verify each stage before moving to the next
 4. **Minimal footprint** — only add what the current increment requires; no speculative abstractions
+5. **Show thinking** — before starting any non-trivial task, explain your approach and reasoning before writing code
 
 ## Conventions
 

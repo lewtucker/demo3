@@ -29,10 +29,7 @@
     }
 
     /* ── Content wrapper ── */
-    .content {
-      width: 100%;
-      max-width: 880px;
-    }
+    .content { width: 100%; max-width: 880px; }
 
     /* ── Search bar ── */
     .search {
@@ -67,10 +64,10 @@
       cursor: pointer;
     }
 
-    .search button:hover { background: #2563eb; }
+    .search button:hover   { background: #2563eb; }
     .search button:disabled { background: #94a3b8; cursor: not-allowed; }
 
-    /* ── Status messages ── */
+    /* ── Status ── */
     .status {
       font-size: 0.95rem;
       color: #64748b;
@@ -101,10 +98,8 @@
       overflow: hidden;
     }
 
-    /* ── Weather card innards ── */
-    .card-body {
-      padding: 2rem;
-    }
+    /* ── Weather card ── */
+    .card-body { padding: 2rem; }
 
     .card-city {
       font-size: 1.6rem;
@@ -132,10 +127,7 @@
       color: #1e293b;
     }
 
-    .temp-c {
-      font-size: 1.4rem;
-      color: #64748b;
-    }
+    .temp-c { font-size: 1.4rem; color: #64748b; }
 
     .card-divider {
       border: none;
@@ -150,15 +142,156 @@
       color: #64748b;
     }
 
-    .card-detail span:last-child {
-      color: #1e293b;
-      font-weight: 500;
+    .card-detail span:last-child { color: #1e293b; font-weight: 500; }
+
+    /* ── POI filter bar ── */
+    .poi-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
     }
 
-    /* ── Map card ── */
-    #map {
-      height: 300px;
-      width: 100%;
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      border: 1.5px solid;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: #fff;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .filter-btn.off { opacity: 0.35; }
+
+    .filter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Map ── */
+    #map { height: 300px; width: 100%; }
+
+    /* ── Info section (below cards) ── */
+    .info-section { margin-top: 1.25rem; width: 100%; }
+
+    .cat-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cat-btn {
+      padding: 0.45rem 1.1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cat-btn:hover   { border-color: #3b82f6; color: #3b82f6; }
+    .cat-btn.active  { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .cat-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Other input ── */
+    .other-input {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .other-input input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .other-input input:focus { border-color: #3b82f6; }
+
+    .other-input button {
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .other-input button:hover     { background: #2563eb; }
+    .other-input button:disabled  { background: #94a3b8; cursor: not-allowed; }
+
+    /* ── Results panel ── */
+    .results { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .result-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .result-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      color: #1e293b;
+    }
+
+    .result-desc {
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 0.6rem;
+    }
+
+    .result-sources { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .result-sources a {
+      font-size: 0.78rem;
+      color: #2563eb;
+      text-decoration: none;
+      padding: 0.15rem 0.55rem;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      background: #eff6ff;
+    }
+
+    .result-sources a:hover { background: #dbeafe; }
+
+    .result-error {
+      color: #dc2626;
+      font-size: 0.92rem;
+      padding: 0.75rem 1rem;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+    }
+
+    .result-loading {
+      color: #64748b;
+      font-size: 0.9rem;
+      padding: 0.4rem 0;
     }
 
     .hidden { display: none; }
@@ -176,8 +309,9 @@
     <div id="status" class="status"></div>
 
     <div id="cards-grid" class="cards-grid hidden">
+
       <!-- Weather card -->
-      <div id="card" class="card">
+      <div class="card">
         <div class="card-body">
           <div class="card-city"></div>
           <div class="card-condition"></div>
@@ -195,19 +329,41 @@
 
       <!-- Map card -->
       <div class="card">
+        <div id="poi-filters" class="poi-filters hidden"></div>
         <div id="map"></div>
       </div>
+
     </div>
+
+    <!-- Info section: appears after a successful city search -->
+    <div id="info-section" class="info-section hidden">
+      <div class="cat-buttons">
+        <button class="cat-btn" data-category="famous-people">Famous People</button>
+        <button class="cat-btn" data-category="battles">Battles</button>
+        <button class="cat-btn" data-category="history">History</button>
+        <button class="cat-btn" data-category="other">Other</button>
+      </div>
+
+      <div id="other-input" class="other-input hidden">
+        <input id="other-prompt" type="text" placeholder="Ask anything about this city…" />
+        <button id="other-submit">Ask</button>
+      </div>
+
+      <div id="results" class="results"></div>
+    </div>
+
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const input     = document.getElementById('city-input');
-    const btn       = document.getElementById('search-btn');
-    const cardsGrid = document.getElementById('cards-grid');
-    const status    = document.getElementById('status');
+    // ── DOM refs ────────────────────────────────────────────────
+    const input      = document.getElementById('city-input');
+    const btn        = document.getElementById('search-btn');
+    const cardsGrid  = document.getElementById('cards-grid');
+    const statusEl   = document.getElementById('status');
+    const filtersEl  = document.getElementById('poi-filters');
 
-    // WMO weather interpretation codes → human-readable label
+    // ── WMO weather codes ───────────────────────────────────────
     const WMO = {
       0: 'Clear sky',
       1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
@@ -220,35 +376,166 @@
       95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with heavy hail',
     };
 
-    let map    = null;
-    let marker = null;
+    // ── POI categories ──────────────────────────────────────────
+    const CATEGORIES = {
+      restaurant: { color: '#ef4444', label: 'Restaurants' },
+      cafe:       { color: '#f97316', label: 'Cafes'       },
+      bar:        { color: '#8b5cf6', label: 'Bars'        },
+      museum:     { color: '#3b82f6', label: 'Museums'     },
+      park:       { color: '#22c55e', label: 'Parks'       },
+    };
 
+    // ── Map state ───────────────────────────────────────────────
+    let map        = null;
+    let cityMarker = null;
+    let poiLayers  = {}; // category → L.layerGroup
+
+    // ── Stage 2: Fetch weather ──────────────────────────────────
+    async function fetchWeather(lat, lon) {
+      const res = await fetch(
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+        `&current=temperature_2m,weathercode,windspeed_10m&wind_speed_unit=mph`
+      );
+      if (!res.ok) throw new Error('Weather request failed');
+      return res.json();
+    }
+
+    // ── Stage 2: Fetch POIs via Overpass ────────────────────────
+    async function fetchPOIs(lat, lon) {
+      const query = `
+        [out:json][timeout:25];
+        (
+          node["amenity"="restaurant"](around:1000,${lat},${lon});
+          node["amenity"="cafe"](around:1000,${lat},${lon});
+          node["amenity"="bar"](around:1000,${lat},${lon});
+          node["amenity"="museum"](around:1000,${lat},${lon});
+          node["leisure"="park"](around:1000,${lat},${lon});
+        );
+        out body 150;
+      `;
+      try {
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `data=${encodeURIComponent(query)}`,
+        });
+        if (!res.ok) return [];
+        const data = await res.json();
+
+        // Parse elements, cap 20 per category
+        const counts = {};
+        const pois   = [];
+        for (const el of data.elements) {
+          if (!el.lat || !el.lon) continue;
+          const cat = el.tags?.amenity ||
+                      (el.tags?.leisure === 'park' ? 'park' : null);
+          if (!cat || !CATEGORIES[cat]) continue;
+          counts[cat] = (counts[cat] || 0) + 1;
+          if (counts[cat] > 20) continue;
+          pois.push({ lat: el.lat, lon: el.lon, name: el.tags?.name || null, category: cat });
+        }
+        return pois;
+      } catch {
+        return []; // Overpass unavailable — degrade gracefully
+      }
+    }
+
+    // ── Stage 3 + 4: Render POI markers with popups ─────────────
+    function renderPOIs(pois) {
+      // Clear previous POI layers
+      Object.values(poiLayers).forEach(lg => map.removeLayer(lg));
+      poiLayers = {};
+
+      for (const cat of Object.keys(CATEGORIES)) {
+        poiLayers[cat] = L.layerGroup().addTo(map);
+      }
+
+      for (const poi of pois) {
+        const { color, label } = CATEGORIES[poi.category];
+        const circle = L.circleMarker([poi.lat, poi.lon], {
+          radius:      7,
+          color:       '#fff',
+          weight:      1.5,
+          fillColor:   color,
+          fillOpacity: 0.85,
+        });
+        circle.bindPopup(`<strong>${poi.name || label}</strong>`);
+        poiLayers[poi.category].addLayer(circle);
+      }
+    }
+
+    // ── Stage 5: Build / rebuild filter toggle bar ───────────────
+    function buildFilters(pois) {
+      filtersEl.innerHTML = '';
+
+      // Only show categories that have results
+      const present = new Set(pois.map(p => p.category));
+      if (present.size === 0) {
+        filtersEl.classList.add('hidden');
+        return;
+      }
+
+      for (const [cat, { color, label }] of Object.entries(CATEGORIES)) {
+        if (!present.has(cat)) continue;
+
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.style.borderColor = color;
+        btn.dataset.category  = cat;
+
+        const dot = document.createElement('span');
+        dot.className        = 'filter-dot';
+        dot.style.background = color;
+
+        btn.appendChild(dot);
+        btn.appendChild(document.createTextNode(label));
+
+        btn.addEventListener('click', () => {
+          const layer = poiLayers[cat];
+          if (!layer) return;
+          if (map.hasLayer(layer)) {
+            map.removeLayer(layer);
+            btn.classList.add('off');
+          } else {
+            map.addLayer(layer);
+            btn.classList.remove('off');
+          }
+        });
+
+        filtersEl.appendChild(btn);
+      }
+
+      filtersEl.classList.remove('hidden');
+    }
+
+    // ── Map init / update ────────────────────────────────────────
     function initOrUpdateMap(lat, lon) {
       if (!map) {
-        map = L.map('map').setView([lat, lon], 11);
+        map = L.map('map').setView([lat, lon], 14);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
           maxZoom: 19,
         }).addTo(map);
-        marker = L.marker([lat, lon]).addTo(map);
+        cityMarker = L.marker([lat, lon]).addTo(map);
       } else {
-        map.setView([lat, lon], 11);
-        marker.setLatLng([lat, lon]);
+        map.setView([lat, lon], 14);
+        cityMarker.setLatLng([lat, lon]);
       }
-      // Recalculate size in case the container was hidden before first render
       setTimeout(() => map.invalidateSize(), 0);
     }
 
+    // ── UI helpers ───────────────────────────────────────────────
     function setStatus(msg, isError = false) {
-      status.textContent = msg;
-      status.className = 'status' + (isError ? ' error' : '');
+      statusEl.textContent = msg;
+      statusEl.className   = 'status' + (isError ? ' error' : '');
     }
 
     function setLoading(loading) {
-      btn.disabled = loading;
+      btn.disabled    = loading;
       btn.textContent = loading ? 'Searching…' : 'Search';
     }
 
+    // ── Main search ──────────────────────────────────────────────
     async function search() {
       const city = input.value.trim();
       if (!city) return;
@@ -256,9 +543,10 @@
       setLoading(true);
       setStatus('');
       cardsGrid.classList.add('hidden');
+      filtersEl.classList.add('hidden');
 
       try {
-        // Geocoding
+        // Geocode
         const geoRes = await fetch(
           `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`
         );
@@ -270,30 +558,31 @@
           return;
         }
 
-        const { name, country_code, latitude, longitude } = geoData.results[0];
+        const { name, country_code, latitude: lat, longitude: lon } = geoData.results[0];
 
-        // Weather fetch
-        const wxRes = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
-          `&current=temperature_2m,weathercode,windspeed_10m&wind_speed_unit=mph`
-        );
-        if (!wxRes.ok) throw new Error('Weather request failed');
-        const wxData = await wxRes.json();
-
-        const { temperature_2m: tempC, weathercode, windspeed_10m: wind } = wxData.current;
-        const tempF = Math.round(tempC * 9 / 5 + 32);
-        const condition = WMO[weathercode] ?? `Code ${weathercode}`;
+        // Stage 1: parallel fetch — weather + POIs
+        const [wxData, pois] = await Promise.all([
+          fetchWeather(lat, lon),
+          fetchPOIs(lat, lon),
+        ]);
 
         // Populate weather card
+        const { temperature_2m: tempC, weathercode, windspeed_10m: wind } = wxData.current;
+        const tempF     = Math.round(tempC * 9 / 5 + 32);
+        const condition = WMO[weathercode] ?? `Code ${weathercode}`;
+
         document.querySelector('.card-city').textContent      = `${name}, ${country_code}`;
         document.querySelector('.card-condition').textContent = condition;
         document.querySelector('.temp-f').textContent         = `${tempF}°F`;
         document.querySelector('.temp-c').textContent         = `${Math.round(tempC)}°C`;
         document.getElementById('wind-value').textContent     = `${Math.round(wind)} mph`;
 
-        // Show cards, then init/update map
+        // Show cards, render map + POIs, reveal info section
         cardsGrid.classList.remove('hidden');
-        initOrUpdateMap(latitude, longitude);
+        initOrUpdateMap(lat, lon);
+        renderPOIs(pois);
+        buildFilters(pois);
+        showInfoSection(`${name}, ${country_code}`);
 
       } catch (err) {
         setStatus('Something went wrong. Check your connection and try again.', true);
@@ -304,6 +593,146 @@
 
     btn.addEventListener('click', search);
     input.addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+
+    // ── Info section ─────────────────────────────────────────────
+    const infoSection  = document.getElementById('info-section');
+    const catBtns      = document.querySelectorAll('.cat-btn');
+    const otherInputEl = document.getElementById('other-input');
+    const otherPrompt  = document.getElementById('other-prompt');
+    const otherSubmit  = document.getElementById('other-submit');
+    const resultsEl    = document.getElementById('results');
+
+    let currentCity = '';
+
+    function showInfoSection(city) {
+      currentCity = city;
+      infoSection.classList.remove('hidden');
+      otherInputEl.classList.add('hidden');
+      resultsEl.innerHTML = '';
+      catBtns.forEach(b => b.classList.remove('active'));
+    }
+
+    // Strip markdown code fences Claude sometimes adds despite instructions
+    function parseClaudeJSON(text) {
+      const stripped = text
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```\s*$/m, '')
+        .trim();
+      return JSON.parse(stripped);
+    }
+
+    function renderResults(items) {
+      resultsEl.innerHTML = '';
+      for (const item of items) {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+
+        const name = document.createElement('div');
+        name.className   = 'result-name';
+        name.textContent = item.name || '—';
+
+        const desc = document.createElement('div');
+        desc.className   = 'result-desc';
+        desc.textContent = item.description || '';
+
+        div.appendChild(name);
+        div.appendChild(desc);
+
+        if (item.sources?.length) {
+          const sources = document.createElement('div');
+          sources.className = 'result-sources';
+          for (const src of item.sources) {
+            if (!src?.url) continue;
+            const a = document.createElement('a');
+            a.href    = src.url;
+            a.textContent = src.label || src.url;
+            a.target  = '_blank';
+            a.rel     = 'noopener noreferrer';
+            sources.appendChild(a);
+          }
+          div.appendChild(sources);
+        }
+
+        resultsEl.appendChild(div);
+      }
+    }
+
+    function showResultError(msg) {
+      resultsEl.innerHTML = `<div class="result-error">${msg}</div>`;
+    }
+
+    function setAllCatBtnsDisabled(disabled) {
+      catBtns.forEach(b => b.disabled = disabled);
+      otherSubmit.disabled = disabled;
+    }
+
+    async function fetchClaude(category, customPrompt = '') {
+      resultsEl.innerHTML = '<div class="result-loading">Asking Claude…</div>';
+      setAllCatBtnsDisabled(true);
+
+      try {
+        const res = await fetch('/api/claude', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ category, city: currentCity, customPrompt }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          throw new Error(data.error || `Server error ${res.status}`);
+        }
+
+        const items = parseClaudeJSON(data.content);
+        renderResults(items);
+
+      } catch (err) {
+        showResultError(`Error: ${err.message}`);
+      } finally {
+        setAllCatBtnsDisabled(false);
+      }
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const cat = btn.dataset.category;
+
+        // "Other" toggles the custom input; doesn't fetch immediately
+        if (cat === 'other') {
+          const isOpen = !otherInputEl.classList.contains('hidden');
+          otherInputEl.classList.toggle('hidden', isOpen);
+          btn.classList.toggle('active', !isOpen);
+          if (!isOpen) {
+            otherPrompt.focus();
+            // Hide other active states
+            catBtns.forEach(b => { if (b !== btn) b.classList.remove('active'); });
+          }
+          return;
+        }
+
+        // Standard category — mark active, hide Other input, fetch
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        otherInputEl.classList.add('hidden');
+        document.querySelector('[data-category="other"]').classList.remove('active');
+
+        await fetchClaude(cat);
+      });
+    });
+
+    otherSubmit.addEventListener('click', async () => {
+      const prompt = otherPrompt.value.trim();
+      if (!prompt) return;
+      await fetchClaude('other', prompt);
+    });
+
+    otherPrompt.addEventListener('keydown', async e => {
+      if (e.key === 'Enter') {
+        const prompt = otherPrompt.value.trim();
+        if (!prompt) return;
+        await fetchClaude('other', prompt);
+      }
+    });
   </script>
 </body>
 </html>
