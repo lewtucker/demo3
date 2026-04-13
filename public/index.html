@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 3rem 1rem;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 2rem;
+      color: #1e293b;
+    }
+
+    /* ── Content wrapper ── */
+    .content {
+      width: 100%;
+      max-width: 880px;
+    }
+
+    /* ── Search bar ── */
+    .search {
+      display: flex;
+      gap: 0.5rem;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .search input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search input::placeholder { color: #94a3b8; }
+    .search input:focus { border-color: #3b82f6; }
+
+    .search button {
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .search button:hover { background: #2563eb; }
+    .search button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    /* ── Status messages ── */
+    .status {
+      font-size: 0.95rem;
+      color: #64748b;
+      min-height: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .status.error { color: #dc2626; }
+
+    /* ── Two-column card grid ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Shared card base ── */
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    /* ── Weather card innards ── */
+    .card-body {
+      padding: 2rem;
+    }
+
+    .card-city {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-condition {
+      font-size: 1rem;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-temps {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .temp-f {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #1e293b;
+    }
+
+    .temp-c {
+      font-size: 1.4rem;
+      color: #64748b;
+    }
+
+    .card-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-detail {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    .card-detail span:last-child {
+      color: #1e293b;
+      font-weight: 500;
+    }
+
+    /* ── Map card ── */
+    #map {
+      height: 300px;
+      width: 100%;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Weather</h1>
+
+  <div class="content">
+    <div class="search">
+      <input id="city-input" type="text" placeholder="Enter city name…" />
+      <button id="search-btn">Search</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div id="cards-grid" class="cards-grid hidden">
+      <!-- Weather card -->
+      <div id="card" class="card">
+        <div class="card-body">
+          <div class="card-city"></div>
+          <div class="card-condition"></div>
+          <div class="card-temps">
+            <span class="temp-f"></span>
+            <span class="temp-c"></span>
+          </div>
+          <hr class="card-divider">
+          <div class="card-detail">
+            <span>Wind speed</span>
+            <span id="wind-value"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map card -->
+      <div class="card">
+        <div id="map"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const input     = document.getElementById('city-input');
+    const btn       = document.getElementById('search-btn');
+    const cardsGrid = document.getElementById('cards-grid');
+    const status    = document.getElementById('status');
+
+    // WMO weather interpretation codes → human-readable label
+    const WMO = {
+      0: 'Clear sky',
+      1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+      45: 'Fog', 48: 'Icy fog',
+      51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle',
+      61: 'Light rain', 63: 'Rain', 65: 'Heavy rain',
+      71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains',
+      80: 'Rain showers', 81: 'Heavy rain showers', 82: 'Violent rain showers',
+      85: 'Snow showers', 86: 'Heavy snow showers',
+      95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with heavy hail',
+    };
+
+    let map    = null;
+    let marker = null;
+
+    function initOrUpdateMap(lat, lon) {
+      if (!map) {
+        map = L.map('map').setView([lat, lon], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          maxZoom: 19,
+        }).addTo(map);
+        marker = L.marker([lat, lon]).addTo(map);
+      } else {
+        map.setView([lat, lon], 11);
+        marker.setLatLng([lat, lon]);
+      }
+      // Recalculate size in case the container was hidden before first render
+      setTimeout(() => map.invalidateSize(), 0);
+    }
+
+    function setStatus(msg, isError = false) {
+      status.textContent = msg;
+      status.className = 'status' + (isError ? ' error' : '');
+    }
+
+    function setLoading(loading) {
+      btn.disabled = loading;
+      btn.textContent = loading ? 'Searching…' : 'Search';
+    }
+
+    async function search() {
+      const city = input.value.trim();
+      if (!city) return;
+
+      setLoading(true);
+      setStatus('');
+      cardsGrid.classList.add('hidden');
+
+      try {
+        // Geocoding
+        const geoRes = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`
+        );
+        if (!geoRes.ok) throw new Error('Geocoding request failed');
+        const geoData = await geoRes.json();
+
+        if (!geoData.results?.length) {
+          setStatus('City not found. Try a different name.', true);
+          return;
+        }
+
+        const { name, country_code, latitude, longitude } = geoData.results[0];
+
+        // Weather fetch
+        const wxRes = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+          `&current=temperature_2m,weathercode,windspeed_10m&wind_speed_unit=mph`
+        );
+        if (!wxRes.ok) throw new Error('Weather request failed');
+        const wxData = await wxRes.json();
+
+        const { temperature_2m: tempC, weathercode, windspeed_10m: wind } = wxData.current;
+        const tempF = Math.round(tempC * 9 / 5 + 32);
+        const condition = WMO[weathercode] ?? `Code ${weathercode}`;
+
+        // Populate weather card
+        document.querySelector('.card-city').textContent      = `${name}, ${country_code}`;
+        document.querySelector('.card-condition').textContent = condition;
+        document.querySelector('.temp-f').textContent         = `${tempF}°F`;
+        document.querySelector('.temp-c').textContent         = `${Math.round(tempC)}°C`;
+        document.getElementById('wind-value').textContent     = `${Math.round(wind)} mph`;
+
+        // Show cards, then init/update map
+        cardsGrid.classList.remove('hidden');
+        initOrUpdateMap(latitude, longitude);
+
+      } catch (err) {
+        setStatus('Something went wrong. Check your connection and try again.', true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    btn.addEventListener('click', search);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+  </script>
+</body>
+</html>
